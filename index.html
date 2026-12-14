@@ -66,7 +66,8 @@
   }
 
   .badge {
-    position: absolute;
+    position: fixed;
+    z-index: 10;
     top: max(clamp(1rem, 4svh, 2.75rem), env(safe-area-inset-top));
     right: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right));
     width: clamp(3.25rem, 10 * var(--u) + 1rem, 6rem);
@@ -361,22 +362,6 @@
 </svg>
 
 <main>
-  <section class="hero">
-    <svg class="shapes tall" viewBox="0 0 460 690" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="url(#coral)" d="M-40-40H212C206 10 176 38 130 58C82 79 78 112 70 158C61 210 28 244-40 264Z"/>
-      <path fill="url(#peach)" d="M316-40H500V112C462 128 424 118 396 92C372 70 326 48 316-40Z"/>
-      <path fill="url(#sky)" d="M500 150C440 168 396 214 402 282C407 336 428 372 388 414C350 452 296 478 291 548C287 610 318 640 340 730H500Z"/>
-      <ellipse fill="url(#blush)" cx="-2" cy="354" rx="49" ry="47"/>
-      <path fill="url(#orchid)" d="M-40 446C22 440 62 474 72 524C83 576 120 588 164 600C214 614 238 654 240 730H-40Z"/>
-    </svg>
-    <svg class="shapes wide" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="url(#coral)" d="M-80-60H520C506 30 430 72 336 92C232 114 212 168 186 236C158 310 70 352-80 366Z"/>
-      <path fill="url(#peach)" d="M1070-60H1520V196C1430 214 1350 186 1290 130C1232 76 1096 70 1070-60Z"/>
-      <path fill="url(#sky)" d="M1520 262C1380 270 1286 338 1296 440C1304 520 1290 566 1204 604C1100 650 1010 700 1016 800C1020 860 1050 900 1070 960H1520Z"/>
-      <ellipse fill="url(#blush)" cx="10" cy="490" rx="98" ry="76"/>
-      <path fill="url(#orchid)" d="M-80 612C70 596 178 640 206 712C232 780 320 786 410 806C500 826 540 880 546 960H-80Z"/>
-    </svg>
-
     <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="Incognito icon">
       <circle cx="40" cy="40" r="40" fill="#1f1f1f"/>
       <g class="hat" fill="#fff3e0">
@@ -392,6 +377,22 @@
         <circle cx="50.5" cy="52.5" r="7" fill="#1f1f1f" stroke="#fff3e0" stroke-width="3.4"/>
         <g class="eye"><circle cx="50.5" cy="52.5" r="4.7" fill="#fff"/><circle cx="50.5" cy="52.5" r="1.8" fill="#1f1f1f" class="pupil"/></g>
       </g>
+    </svg>
+
+  <section class="hero">
+    <svg class="shapes tall" viewBox="0 0 460 690" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="url(#coral)" d="M-40-40H212C206 10 176 38 130 58C82 79 78 112 70 158C61 210 28 244-40 264Z"/>
+      <path fill="url(#peach)" d="M316-40H500V112C462 128 424 118 396 92C372 70 326 48 316-40Z"/>
+      <path fill="url(#sky)" d="M500 150C440 168 396 214 402 282C407 336 428 372 388 414C350 452 296 478 291 548C287 610 318 640 340 730H500Z"/>
+      <ellipse fill="url(#blush)" cx="-2" cy="354" rx="49" ry="47"/>
+      <path fill="url(#orchid)" d="M-40 446C22 440 62 474 72 524C83 576 120 588 164 600C214 614 238 654 240 730H-40Z"/>
+    </svg>
+    <svg class="shapes wide" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="url(#coral)" d="M-80-60H520C506 30 430 72 336 92C232 114 212 168 186 236C158 310 70 352-80 366Z"/>
+      <path fill="url(#peach)" d="M1070-60H1520V196C1430 214 1350 186 1290 130C1232 76 1096 70 1070-60Z"/>
+      <path fill="url(#sky)" d="M1520 262C1380 270 1286 338 1296 440C1304 520 1290 566 1204 604C1100 650 1010 700 1016 800C1020 860 1050 900 1070 960H1520Z"/>
+      <ellipse fill="url(#blush)" cx="10" cy="490" rx="98" ry="76"/>
+      <path fill="url(#orchid)" d="M-80 612C70 596 178 640 206 712C232 780 320 786 410 806C500 826 540 880 546 960H-80Z"/>
     </svg>
 
     <div class="content">
