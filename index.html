@@ -183,15 +183,24 @@
     border-top: 1px solid #e3e3e3;
   }
   .rank, .visits { font-size: clamp(1.25rem, 1rem + 1.6vw, 2.25rem); font-weight: 500; letter-spacing: -.02em; }
-  .sites li:nth-child(1) .rank { color: #1a73e8; }
-  .sites li:nth-child(2) .rank { color: #d93025; }
-  .sites li:nth-child(3) .rank { color: #b06000; }
-  .sites li:nth-child(4) .rank { color: #1a73e8; }
-  .sites li:nth-child(5) .rank { color: #188038; }
+  .rank { color: var(--ink-soft); }
   .site b { display: block; font-size: clamp(1.15rem, 1rem + .9vw, 1.6rem); font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
   .site span { display: block; margin-top: .25rem; color: var(--ink-soft); line-height: 1.45; text-wrap: pretty; }
   .visits { padding-left: 1rem; text-align: right; font-variant-numeric: tabular-nums; }
   .visits small { display: block; color: var(--ink-soft); font-size: .875rem; font-weight: 400; letter-spacing: 0; }
+
+  .top .scale { margin-top: .5rem; color: var(--ink-soft); line-height: 1.45; }
+  /* One bar per page: the full track is 100% of visits to the five pages */
+  .bar {
+    grid-column: 2 / -1;
+    height: 8px;
+    margin-top: .875rem;
+    border-radius: 4px;
+    background: #e8f0fe;
+    overflow: hidden;
+    forced-color-adjust: none;
+  }
+  .bar i { display: block; width: var(--share); height: 100%; border-radius: 4px; background: #1a73e8; }
 
   .asked { background: linear-gradient(160deg, #dcdcfc, #cbdcfa 45%, #b5e2ee); }
   .searches { list-style: none; padding: 0; margin-top: clamp(1.5rem, 4vw, 3rem); display: grid; gap: .875rem; justify-items: start; }
@@ -322,6 +331,8 @@
 
     .js .reveal > * { opacity: 0; transform: translateY(1.25rem); transition: opacity .6s var(--ease), transform .6s var(--ease); }
     .js .reveal.seen > * { opacity: 1; transform: none; }
+    .js .bar i { width: 0; transition: width .9s var(--ease); }
+    .js .seen .bar i { width: var(--share); }
     .js .reveal > :nth-child(2) { transition-delay: .1s; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -414,6 +425,7 @@
     </section>
     <section class="band top"><div class="inner reveal">
       <h2>Your top pages</h2>
+      <p class="scale">Share of visits to your five favorites</p>
       <ol class="sites"></ol>
     </div></section>
     <section class="band asked"><div class="inner reveal">
@@ -641,11 +653,27 @@
     return el;
   };
 
+  // Whole percentages that always add up to exactly 100
+  function shares(counts) {
+    const sum = counts.reduce((a, b) => a + b, 0);
+    const exact = counts.map(n => n / sum * 100);
+    const whole = exact.map(Math.floor);
+    const left = 100 - whole.reduce((a, b) => a + b, 0);
+    exact.map((n, i) => [n - whole[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => whole[i]++);
+    return whole;
+  }
+  const percent = shares(data.sites.map(site => Number(String(site[3]).replace(/,/g, ''))));
+
   data.sites.forEach(([name, address, comment, visits], i) => {
-    const li = make('li'), site = make('div', null, 'site'), count = make('div', visits, 'visits');
+    const li = make('li'), site = make('div', null, 'site'), count = make('div', percent[i] + '%', 'visits');
+    const bar = make('div', null, 'bar'), fill = make('i');
     site.append(make('b', name), make('span', address), make('span', comment));
-    count.append(make('small', 'visits'));
-    li.append(make('span', i + 1, 'rank'), site, count);
+    count.append(make('small', visits + ' visits'));
+    fill.style.setProperty('--share', percent[i] + '%');
+    fill.style.transitionDelay = i * 80 + 200 + 'ms';
+    bar.setAttribute('aria-hidden', 'true'); // the percentage is already in the text
+    bar.append(fill);
+    li.append(make('span', i + 1, 'rank'), site, count, bar);
     document.querySelector('.sites').append(li);
   });
 
