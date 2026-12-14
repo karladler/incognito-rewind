@@ -308,7 +308,6 @@
   .more > * { display: inline-flex; align-items: center; background: rgba(255, 255, 255, .7); color: var(--ink); text-decoration: none; transition: background .2s var(--ease); }
   .more > :hover { background: #fff; }
   .share [hidden] { display: none; }
-  .local { margin-top: 1.25rem; line-height: 1.5; }
 
   /* ---------- Motion ---------- */
 
@@ -452,7 +451,6 @@
       <button class="send" type="button" hidden>Share…</button>
       <a class="try" target="_blank" rel="noopener">See what they’ll see</a>
     </div>
-    <p class="local" hidden>Only you see this note: the page is still on your own computer, so this link won’t open for anyone else. Put the page online first.</p>
   </div></section>
 </main>
 
@@ -710,9 +708,6 @@
       navigator.share({ text: 'Your Incognito Mode Rewind is ready 👀', url: linkInput.value }).catch(() => {});
     });
   }
-
-  share.querySelector('.local').hidden =
-    !(location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
 
   const show = el => { el.classList.add('seen'); if (el === finale) watcher.classList.add('held'); };
   const parts = document.querySelectorAll('.reveal');
