@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giggle Incognito Mode Rewind (a joke)</title>
+<meta name="description" content="A parody. Not made by, or affiliated with, Google.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff3e0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ink: #1f1f1f;
+    --ink-soft: #444746;
+    --cream: #fff3e0;
+    --blue: #4285f4;
+    --red: #ea4335;
+    --yellow: #fbbc05;
+    --green: #34a853;
+    --ease: cubic-bezier(.2, 0, 0, 1);
+    /* One unit that respects both width and height, so short landscape phones fit too */
+    --u: min(1vw, .62svh);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: "Google Sans", "Outfit", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Poster ---------- */
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(4.5rem, 12svh, 8rem) max(1.25rem, env(safe-area-inset-right)) clamp(5rem, 13svh, 8rem) max(1.25rem, env(safe-area-inset-left));
+    text-align: center;
+  }
+
+  .shapes {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+  }
+  .shapes.wide { display: none; }
+
+  @media (min-aspect-ratio: 1/1) {
+    .shapes.tall { display: none; }
+    .shapes.wide { display: block; }
+  }
+
+  .badge {
+    position: absolute;
+    top: max(clamp(1rem, 4svh, 2.75rem), env(safe-area-inset-top));
+    right: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right));
+    width: clamp(3.25rem, 10 * var(--u) + 1rem, 6rem);
+    height: auto;
+  }
+
+  /* Linger on the badge and the eyes snap open. Change --stare to adjust the wait. */
+  .badge {
+    --stare: 3s;
+    border-radius: 50%;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none; /* lets a held finger drag the gaze instead of scrolling */
+  }
+  .hat, .lens, .eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform .15s ease-out;
+  }
+  .eye { transform: scaleY(0); }
+  .badge:is(.held, .awake) :is(.hat, .lens, .eye) {
+    transition: transform .2s cubic-bezier(.3, 2.2, .5, 1) var(--stare);
+  }
+  .badge:is(.held, .awake) .hat { transform: translateY(-4px); }
+  .badge:is(.held, .awake) .lens { transform: scale(1.28); }
+  .lens > circle { transition: stroke-width .15s; }
+  .badge:is(.held, .awake) .lens > circle { stroke-width: 2; transition-delay: var(--stare); }
+  .badge:is(.held, .awake) .eye { transform: none; }
+
+  .pupil { transition: transform .08s ease-out; }
+
+  .content { width: 100%; max-width: 64rem; }
+
+  .logo {
+    font-family: "Outfit", "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(3.25rem, 15 * var(--u) + 1rem, 8.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.055em;
+  }
+  .b { color: var(--blue); }
+  .r { color: var(--red); }
+  .y { color: var(--yellow); }
+  .g { color: var(--green); }
+
+  h1 {
+    margin-top: .25em;
+    font-size: clamp(2.1rem, 9 * var(--u) + .8rem, 5.5rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  .sub {
+    max-width: 25em;
+    margin: 1em auto 0;
+    font-size: clamp(1.15rem, 3 * var(--u) + .7rem, 2rem);
+    line-height: 1.4;
+    letter-spacing: -.005em;
+    text-wrap: balance;
+  }
+
+  .parody { margin-top: 1.25rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.4; }
+
+  .cue {
+    position: absolute;
+    left: 50%;
+    bottom: max(clamp(1rem, 3.5svh, 2.25rem), env(safe-area-inset-bottom));
+    width: 3rem;
+    height: 3rem;
+    margin-left: -1.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--ink);
+    background: rgba(255, 255, 255, .6);
+    transition: background .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .cue:hover { background: #fff; box-shadow: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .12); }
+  .cue:focus-visible { outline: 3px solid #0b57d0; outline-offset: 3px; }
+  .cue svg { width: 1.5rem; height: 1.5rem; }
+
+  /* ---------- Rewind ---------- */
+
+  .band { padding: clamp(4rem, 11vw, 8.5rem) max(1.5rem, 5vw); }
+  .inner { max-width: 60rem; margin: 0 auto; }
+  .band h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  .total { background: linear-gradient(150deg, #f9d5e6, #fcc5c0 50%, #ffd3b0); text-align: center; }
+  .big {
+    font-size: clamp(5rem, 24vw, 15rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.06em;
+  }
+  .total .after { max-width: 24em; margin: 1.25rem auto 0; font-size: clamp(1.1rem, 1rem + .8vw, 1.5rem); line-height: 1.45; text-wrap: balance; }
+
+  .top { background: #fff; }
+  .sites { list-style: none; padding: 0; margin-top: clamp(1.5rem, 4vw, 3rem); }
+  .sites li {
+    display: grid;
+    grid-template-columns: clamp(1.75rem, 6vw, 4.5rem) minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding: clamp(1rem, 2.4vw, 1.6rem) 0;
+    border-top: 1px solid #e3e3e3;
+  }
+  .rank, .visits { font-size: clamp(1.25rem, 1rem + 1.6vw, 2.25rem); font-weight: 500; letter-spacing: -.02em; }
+  .sites li:nth-child(1) .rank { color: #1a73e8; }
+  .sites li:nth-child(2) .rank { color: #d93025; }
+  .sites li:nth-child(3) .rank { color: #b06000; }
+  .sites li:nth-child(4) .rank { color: #1a73e8; }
+  .sites li:nth-child(5) .rank { color: #188038; }
+  .site b { display: block; font-size: clamp(1.15rem, 1rem + .9vw, 1.6rem); font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+  .site span { display: block; margin-top: .25rem; color: var(--ink-soft); line-height: 1.45; text-wrap: pretty; }
+  .visits { padding-left: 1rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .visits small { display: block; color: var(--ink-soft); font-size: .875rem; font-weight: 400; letter-spacing: 0; }
+
+  .asked { background: linear-gradient(160deg, #dcdcfc, #cbdcfa 45%, #b5e2ee); }
+  .searches { list-style: none; padding: 0; margin-top: clamp(1.5rem, 4vw, 3rem); display: grid; gap: .875rem; justify-items: start; }
+  .searches li {
+    display: flex;
+    gap: .875rem;
+    align-items: flex-start;
+    max-width: 100%;
+    padding: .9rem 1.5rem .9rem 1.15rem;
+    border-radius: 1.75rem;
+    background: #fff;
+    font-size: clamp(1.05rem, 1rem + .5vw, 1.35rem);
+    line-height: 1.4;
+  }
+  .searches svg { flex: none; width: 1.25em; height: 1.4em; color: #5f6368; }
+  @media (min-width: 760px) {
+    .searches li:nth-child(2) { margin-left: 18%; }
+    .searches li:nth-child(3) { margin-left: 6%; }
+    .searches li:nth-child(4) { margin-left: 26%; }
+  }
+
+  .peak { background: var(--cream); }
+  .peak .inner { display: grid; gap: clamp(2.5rem, 7vw, 5rem); }
+  @media (min-width: 760px) { .peak .inner { grid-template-columns: 1fr 1fr; } }
+  .peak strong { display: block; margin: .35rem 0 .75rem; font-size: clamp(3rem, 2rem + 4.5vw, 5.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -.045em; }
+  .peak p { max-width: 26em; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+
+  .persona { background: #1f1f1f; color: #fff3e0; text-align: center; }
+  .persona .badge { --stare: .9s; touch-action: pan-y; position: static; width: clamp(9rem, 30vw, 15rem); animation: none; }
+  .peak h3 { font-size: 1.125rem; font-weight: 500; }
+  .persona h2 { margin: .6em 0 .5em; font-size: clamp(2.1rem, 1.3rem + 4vw, 4.5rem); }
+  .persona p { max-width: 30em; margin: 0 auto; font-size: clamp(1.05rem, 1rem + .5vw, 1.35rem); line-height: 1.5; text-wrap: balance; }
+
+  /* ---------- Disclaimer ---------- */
+
+  .disclaimer {
+    padding: clamp(3rem, 8vw, 5.5rem) 1.5rem calc(clamp(3rem, 8vw, 5.5rem) + env(safe-area-inset-bottom));
+    background: #fff;
+    text-align: center;
+  }
+  .disclaimer h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+  }
+  .disclaimer p {
+    max-width: 34em;
+    margin: .75rem auto 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* ---------- Send to a friend ---------- */
+
+  .share {
+    padding-bottom: calc(clamp(4rem, 11vw, 8.5rem) + env(safe-area-inset-bottom));
+    background: linear-gradient(150deg, #eed3f7, #fbd0dc 50%, #ffd3b0);
+  }
+  .share .inner { max-width: 46rem; }
+  .share .lead { margin-top: .75rem; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+  .share fieldset { min-width: 0; margin-top: 2rem; padding: 0; border: 0; }
+  .share legend { padding: 0; margin-bottom: .875rem; font-weight: 500; }
+  .options { display: flex; flex-wrap: wrap; gap: .625rem; }
+  .options label { position: relative; cursor: pointer; }
+  .options input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .options span {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .5rem 1.25rem;
+    border-radius: 1.375rem;
+    background: rgba(255, 255, 255, .7);
+    transition: background .2s var(--ease), color .2s var(--ease);
+  }
+  .options label:hover span { background: #fff; }
+  .options input:checked + span { background: var(--ink); color: #fff; }
+  .options input:focus-visible + span, .share :is(button, a):focus-visible, .linkbox:focus-within { outline: 3px solid #0b57d0; outline-offset: 3px; }
+  .verdict { margin-top: 1.25rem; line-height: 1.5; }
+  .verdict b { font-weight: 500; }
+  .linkbox {
+    display: flex;
+    margin-top: 1.5rem;
+    padding: .375rem .375rem .375rem 1.5rem;
+    border-radius: 2rem;
+    background: #fff;
+  }
+  .linkbox input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--ink-soft);
+    font: inherit;
+    text-overflow: ellipsis;
+  }
+  .share button, .share .try {
+    min-height: 3rem;
+    padding: .5rem 1.5rem;
+    border: 0;
+    border-radius: 1.5rem;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .copy { min-width: 7.5rem; margin-left: .75rem; background: #0b57d0; color: #fff; transition: background .2s var(--ease); }
+  .copy:hover { background: #0842a0; }
+  .more { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: .875rem; }
+  .more > * { display: inline-flex; align-items: center; background: rgba(255, 255, 255, .7); color: var(--ink); text-decoration: none; transition: background .2s var(--ease); }
+  .more > :hover { background: #fff; }
+  .share [hidden] { display: none; }
+  .local { margin-top: 1.25rem; line-height: 1.5; }
+
+  /* ---------- Motion ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .content > *, .badge { animation: rise .8s var(--ease) backwards; }
+    h1 { animation-delay: .1s !important; }
+    .sub, .parody { animation-delay: .2s !important; }
+    .badge { animation-name: pop; animation-delay: .35s; }
+    .cue svg { animation: nudge 2.4s ease-in-out 1.5s infinite; }
+    .shapes path, .shapes ellipse { animation: drift 16s ease-in-out infinite alternate; }
+    .shapes > :nth-child(odd) { animation-duration: 21s; animation-direction: alternate-reverse; }
+
+    .js .reveal > * { opacity: 0; transform: translateY(1.25rem); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+    .js .reveal.seen > * { opacity: 1; transform: none; }
+    .js .reveal > :nth-child(2) { transition-delay: .1s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .badge:is(.held, .awake) :is(.hat, .lens, .eye) { transition-duration: 0s; }
+  }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.6); } }
+  @keyframes nudge { 0%, 60%, 100% { transform: none; } 80% { transform: translateY(4px); } }
+  /* Shapes run well past the canvas edges, so drifting never exposes a gap */
+  @keyframes drift { from { transform: translate(-.8%, -.8%); } to { transform: translate(.8%, .8%); } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- Shared gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="coral" x1=".7" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#f9d5e6"/><stop offset=".5" stop-color="#fcc5c0"/><stop offset="1" stop-color="#fbb3a6"/>
+    </linearGradient>
+    <linearGradient id="peach" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffdcc0"/><stop offset="1" stop-color="#fdc796"/>
+    </linearGradient>
+    <linearGradient id="sky" x1=".6" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#dcdcfc"/><stop offset=".45" stop-color="#cbdcfa"/><stop offset="1" stop-color="#b5e2ee"/>
+    </linearGradient>
+    <linearGradient id="orchid" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#eed3f7"/><stop offset=".5" stop-color="#fbd0dc"/><stop offset="1" stop-color="#ffc9ae"/>
+    </linearGradient>
+    <linearGradient id="blush" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0bd"/><stop offset="1" stop-color="#ffe0cb"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<main>
+  <section class="hero">
+    <svg class="shapes tall" viewBox="0 0 460 690" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="url(#coral)" d="M-40-40H212C206 10 176 38 130 58C82 79 78 112 70 158C61 210 28 244-40 264Z"/>
+      <path fill="url(#peach)" d="M316-40H500V112C462 128 424 118 396 92C372 70 326 48 316-40Z"/>
+      <path fill="url(#sky)" d="M500 150C440 168 396 214 402 282C407 336 428 372 388 414C350 452 296 478 291 548C287 610 318 640 340 730H500Z"/>
+      <ellipse fill="url(#blush)" cx="-2" cy="354" rx="49" ry="47"/>
+      <path fill="url(#orchid)" d="M-40 446C22 440 62 474 72 524C83 576 120 588 164 600C214 614 238 654 240 730H-40Z"/>
+    </svg>
+    <svg class="shapes wide" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="url(#coral)" d="M-80-60H520C506 30 430 72 336 92C232 114 212 168 186 236C158 310 70 352-80 366Z"/>
+      <path fill="url(#peach)" d="M1070-60H1520V196C1430 214 1350 186 1290 130C1232 76 1096 70 1070-60Z"/>
+      <path fill="url(#sky)" d="M1520 262C1380 270 1286 338 1296 440C1304 520 1290 566 1204 604C1100 650 1010 700 1016 800C1020 860 1050 900 1070 960H1520Z"/>
+      <ellipse fill="url(#blush)" cx="10" cy="490" rx="98" ry="76"/>
+      <path fill="url(#orchid)" d="M-80 612C70 596 178 640 206 712C232 780 320 786 410 806C500 826 540 880 546 960H-80Z"/>
+    </svg>
+
+    <svg class="badge" viewBox="0 0 80 80" role="img" aria-label="Incognito icon">
+      <circle cx="40" cy="40" r="40" fill="#1f1f1f"/>
+      <g class="hat" fill="#fff3e0">
+        <path d="M27.6 35 30.8 20.6C31.4 18 33.7 17 36 17.9L38.6 18.9C39.5 19.2 40.5 19.2 41.4 18.9L44 17.9C46.3 17 48.6 18 49.2 20.6L52.4 35Z"/>
+        <rect x="16" y="36.6" width="48" height="4.4" rx="2.2"/>
+      </g>
+      <path d="M36.4 51.6C38.6 49.8 41.4 49.8 43.6 51.6" fill="none" stroke="#fff3e0" stroke-width="3.4"/>
+      <g class="lens">
+        <circle cx="29.5" cy="52.5" r="7" fill="#1f1f1f" stroke="#fff3e0" stroke-width="3.4"/>
+        <g class="eye"><circle cx="29.5" cy="52.5" r="4.7" fill="#fff"/><circle cx="29.5" cy="52.5" r="1.8" fill="#1f1f1f" class="pupil"/></g>
+      </g>
+      <g class="lens">
+        <circle cx="50.5" cy="52.5" r="7" fill="#1f1f1f" stroke="#fff3e0" stroke-width="3.4"/>
+        <g class="eye"><circle cx="50.5" cy="52.5" r="4.7" fill="#fff"/><circle cx="50.5" cy="52.5" r="1.8" fill="#1f1f1f" class="pupil"/></g>
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="logo" role="img" aria-label="Giggle"><span class="g">G</span><span class="b">i</span><span class="r">g</span><span class="y">g</span><span class="b">l</span><span class="g">e</span></div>
+      <h1>Here’s your Incognito Mode Rewind!</h1>
+      <p class="sub">Let’s take a look at what you got up to when you thought no one was watching!</p>
+      <p class="parody">A parody by Giggle. Not Google.</p>
+    </div>
+
+    <a class="cue" href="#rewind" aria-label="Scroll down">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <div id="rewind">
+    <section class="band total reveal">
+      <h2>This year you opened</h2>
+      <p class="big" data-f="tabs"></p>
+      <p class="after" data-f="tabsNote"></p>
+    </section>
+    <section class="band top"><div class="inner reveal">
+      <h2>Your top pages</h2>
+      <ol class="sites"></ol>
+    </div></section>
+    <section class="band asked"><div class="inner reveal">
+      <h2>Things you really searched for</h2>
+      <ul class="searches"></ul>
+    </div></section>
+    <section class="band peak"><div class="inner reveal">
+      <div><h3>Your busiest moment</h3><strong data-f="peak"></strong><p data-f="peakNote"></p></div>
+      <div><h3>Your fastest tab close</h3><strong data-f="close"></strong><p data-f="closeNote"></p></div>
+    </div></section>
+    <section class="band persona reveal">
+      <h2 data-f="persona"></h2>
+      <p data-f="personaNote"></p>
+    </section>
+  </div>
+
+  <section class="disclaimer reveal" id="disclaimer">
+    <h2>Relax, it’s a joke. Giggle is NOT Google.</h2>
+    <p>This page is a parody. Every site, search and number above is made up, and everyone who opens the same link sees the same ones. It isn’t made by, endorsed by or connected to Google, and it hasn’t seen, tracked or saved any of your browsing. Google is a trademark of Google LLC.</p>
+  </section>
+
+  <section class="band share" id="share"><div class="inner reveal">
+    <h2>Send to a friend</h2>
+    <p class="lead">You fell for it. Now it’s someone else’s turn.</p>
+    <fieldset>
+      <legend>What were they “up to”?</legend>
+      <div class="options"></div>
+    </fieldset>
+    <p class="verdict" aria-live="polite">Their verdict: <b></b></p>
+    <div class="linkbox">
+      <input type="text" readonly aria-label="Link to send">
+      <button class="copy" type="button" aria-live="polite">Copy link</button>
+    </div>
+    <div class="more">
+      <button class="send" type="button" hidden>Share…</button>
+      <a class="try" target="_blank" rel="noopener">See what they’ll see</a>
+    </div>
+    <p class="local" hidden>Only you see this note: the page is still on your own computer, so this link won’t open for anyone else. Put the page online first.</p>
+  </div></section>
+</main>
+
+<script>
+  // Hover (or press and hold on a touchscreen) to wake the eyes. The wait is --stare in the CSS.
+  // Once open, they follow the pointer until it leaves the page or the finger lifts.
+  const badge = document.querySelector('.badge');
+  const REACH = 2.4; // how far a pupil can travel, in icon units
+  let pointer = null;
+
+  function look() {
+    if (!pointer) return;
+    for (const lens of document.querySelectorAll('.badge:is(.held, .awake) .lens')) {
+      const box = lens.getBoundingClientRect();
+      const dx = pointer.x - (box.left + box.width / 2);
+      const dy = pointer.y - (box.top + box.height / 2);
+      const distance = Math.hypot(dx, dy) || 1;
+      const travel = REACH * Math.min(1, distance / (box.width * 1.5)) / distance;
+      lens.querySelector('.pupil').style.transform = `translate(${dx * travel}px, ${dy * travel}px)`;
+    }
+  }
+  function track(e) {
+    pointer = { x: e.clientX, y: e.clientY };
+    look();
+  }
+
+  badge.addEventListener('pointerenter', e => { badge.classList.add('held'); track(e); });
+  badge.addEventListener('pointerleave', () => badge.classList.remove('held'));
+  badge.addEventListener('transitionend', e => {
+    if (e.target.matches('.eye') && badge.matches('.held')) badge.classList.add('awake');
+  });
+  badge.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('pointermove', track, { passive: true });
+  document.addEventListener('scroll', look, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => badge.classList.remove('held', 'awake'));
+
+  // Open eyes blink every 2 to 6 seconds, and now and then twice in a row
+  function blink() {
+    const twice = Math.random() < .2;
+    for (const eye of document.querySelectorAll('.badge:is(.held, .awake) .eye')) {
+      if (getComputedStyle(eye).transform !== 'none') continue; // still closed, or just opening
+      eye.animate(
+        { transform: ['scaleY(1)', 'scaleY(.06)', 'scaleY(1)'] },
+        { duration: 170, iterations: twice ? 2 : 1, easing: 'ease-in-out' }
+      );
+    }
+    setTimeout(blink, 2000 + Math.random() * 4000);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(blink, 2000);
+
+  /* ---------- Presets ----------
+     Pick one with ?utm_campaign=<key>. Unknown or missing values show "classic".
+     label: the name in the "Send to a friend" picker
+     sites: [name, address, comment, visits] */
+  const PRESETS = {
+    classic: {
+      label: 'A bit of everything',
+      tabs: '1,347', tabsNote: 'incognito tabs. “Buying a gift” explains four of them.',
+      sites: [
+        ['Google Search', 'google.com', 'To search for “google”', 412],
+        ['WebMD', 'webmd.com', 'You’re fine. You were fine all 238 times.', 238],
+        ['LinkedIn', 'linkedin.com', 'Looking at your boss without them knowing', 171],
+        ['Zillow', 'zillow.com', 'Homes over $9 million only', 126],
+        ['Your own Instagram', 'instagram.com', 'Checking how it looks to strangers', 94]
+      ],
+      searches: ['how to spell definitely', 'can my boss see incognito', 'is it normal to talk to your air fryer', 'what day is it'],
+      peak: '2:47 AM', peakNote: 'On a Tuesday. You had a meeting at 8.',
+      close: '0.4 sec', closeNote: 'Someone asked, “What are you looking at?” You said, “The weather.”',
+      persona: 'You’re The Gift Shopper', personaNote: 'It’s always a surprise for someone. Nobody has ever received one.'
+    },
+    stork: {
+      label: 'Baby on the way',
+      tabs: '2,806', tabsNote: 'incognito tabs, so the ads wouldn’t tell your mother first.',
+      sites: [
+        ['BabyCenter', 'babycenter.com', 'This week your baby is the size of a mango', 731],
+        ['What to Expect', 'whattoexpect.com', 'You did not expect any of it', 584],
+        ['Nameberry', 'nameberry.com', '312 favorites, zero agreement', 467],
+        ['r/BabyBumps', 'reddit.com', 'Just reading. For nine hours.', 329],
+        ['IKEA', 'ikea.com', 'One crib, 46 scented candles', 118]
+      ],
+      searches: ['can you see a line if you tilt the test', 'is Gandalf a normal baby name', 'stroller that costs less than a car', 'pickles and nutella safe or genius'],
+      peak: '4:08 AM', peakNote: 'Comparing 27 identical white onesies.',
+      close: '0.7 sec', closeNote: 'Your mother-in-law leaned in. You switched to a recipe for soup.',
+      persona: 'You’re The Secret Nester', personaNote: 'Nobody knows a thing. Except the algorithm, the pharmacist and everyone who saw you skip the wine.'
+    },
+    afterdark: {
+      label: 'Adults only',
+      tabs: '4,069', tabsNote: 'incognito tabs. We rounded down, out of kindness.',
+      sites: [
+        ['Pornhub', 'pornhub.com', 'Average visit: 4 minutes. 3 of them choosing.', '1,169'],
+        ['XVideos', 'xvideos.com', 'For when you felt like a change of scenery', 691],
+        ['OnlyFans', 'onlyfans.com', 'Filed in your budget under “Fitness”', 420],
+        ['xHamster', 'xhamster.com', 'Sadly, no hamsters', 269],
+        ['Literotica', 'literotica.com', 'For the articles. This time it’s true.', 138]
+      ],
+      searches: ['how private is incognito really', 'does the plumber ever fix the sink', 'what shows up on a bank statement', 'bluetooth speaker still connected help'],
+      peak: '11:58 PM', peakNote: 'Right after telling everyone you were “exhausted.”',
+      close: '0.09 sec', closeNote: 'A new world record. The front door was just the wind.',
+      persona: 'You’re The Night Shift', personaNote: 'Committed, discreet and somehow always at 4% battery.'
+    },
+    tactical: {
+      label: 'Weapons and war',
+      tabs: '1,944', tabsNote: 'incognito tabs, and one very nervous delivery driver.',
+      sites: [
+        ['r/CombatFootage', 'reddit.com', '“Just one more,” you said, at breakfast', 518],
+        ['War Thunder Forum', 'forum.warthunder.com', 'You corrected a retired tank commander', 447],
+        ['Forgotten Weapons', 'youtube.com', 'You can name more Swiss rifles than cousins', 386],
+        ['GunBroker', 'gunbroker.com', 'Window shopping, with a very large window', 301],
+        ['Institute for the Study of War', 'understandingwar.org', 'You look at the map and go “hmm”', 292]
+      ],
+      searches: ['can you legally own a tank', 'tank parallel parking tips', 'does the HOA allow a trebuchet', 'tactical pants for office job'],
+      peak: '3:33 AM', peakNote: 'Hour five of a documentary about one bridge.',
+      close: '0.3 sec', closeNote: 'HR walked past. You opened a spreadsheet named “spreadsheet.”',
+      persona: 'You’re The Armchair General', personaNote: 'Decades of strategy, zero days of service, one bad knee from the armchair.'
+    },
+    patriot: {
+      label: 'Right wing',
+      tabs: '1,776', tabsNote: 'incognito tabs. Not one fewer.',
+      sites: [
+        ['Truth Social', 'truthsocial.com', 'You replied in ALL CAPS to a weather report', 645],
+        ['Fox News', 'foxnews.com', 'Comment section only', 538],
+        ['Breitbart', 'breitbart.com', 'Read the headline, skipped the rest, got mad', 402],
+        ['Infowars', 'infowars.com', 'You were only there for the vitamins', 287],
+        ['The Guardian', 'theguardian.com', 'Nobody has to know', 211]
+      ],
+      searches: ['flag bigger than neighbors flag', 'is oat milk communist', 'how many eagles is too many eagles', 'vegan cookbook gift for a friend'],
+      peak: '5:00 AM', peakNote: 'Already up. Already furious. Coffee: black.',
+      close: '0.5 sec', closeNote: 'Your truck buddies almost saw the electric car configurator.',
+      persona: 'You’re The Lone Patriot', personaNote: 'You don’t trust the mainstream media, the government or this button. You did accept all cookies, though.'
+    },
+    comrade: {
+      label: 'Left wing',
+      tabs: '1,917', tabsNote: 'incognito tabs, collectively owned.',
+      sites: [
+        ['Bluesky', 'bsky.app', 'Agreeing with people, but angrily', 623],
+        ['r/antiwork', 'reddit.com', 'Exclusively during working hours', 541],
+        ['Jacobin', 'jacobin.com', '38 articles open, 2 finished', 384],
+        ['Marxists Internet Archive', 'marxists.org', 'You got to page 4 of Capital. Again.', 203],
+        ['Amazon', 'amazon.com', 'We won’t tell the group chat', 198]
+      ],
+      searches: ['how many tote bags is too many', 'is brunch bourgeois', 'landlord friend what do I do', 'same day delivery anti capitalism book'],
+      peak: '1:21 AM', peakNote: 'Writing a 14-part thread. It got two likes.',
+      close: '0.6 sec', closeNote: 'Your roommate nearly saw the stock portfolio.',
+      persona: 'You’re The Sofa Revolutionary', personaNote: 'The uprising starts right after this episode.'
+    },
+    tinfoil: {
+      label: 'Conspiracies',
+      tabs: '5,151', tabsNote: 'incognito tabs. Or is that what we want you to think?',
+      sites: [
+        ['r/conspiracy', 'reddit.com', 'You told them they were being naive', 808],
+        ['The Flat Earth Society', 'theflatearthsociety.org', 'Members all around the globe', 512],
+        ['Flightradar24', 'flightradar24.com', 'That one plane. Again.', 477],
+        ['CIA Reading Room', 'cia.gov', 'You’re both reading each other now', 323],
+        ['Ancient Aliens', 'history.com', 'Seen as a documentary, and as a lifestyle', 247]
+      ],
+      searches: ['are pigeons charging on power lines', 'why does my toaster know my name', 'tin foil hat breathable summer', 'is incognito mode watching me'],
+      peak: '3:15 AM', peakNote: 'You ran out of red string.',
+      close: '0.2 sec', closeNote: 'A van drove past. It was the flower shop. Or was it?',
+      persona: 'You’re The One Who Knows', personaNote: 'You were right about exactly one thing: somebody sent you this link on purpose.'
+    },
+    ex: {
+      label: 'Stalking the ex',
+      tabs: '983', tabsNote: 'incognito tabs, all of them “totally over it.”',
+      sites: [
+        ['Instagram', 'instagram.com', 'Same profile. All 377 times.', 377],
+        ['Venmo', 'venmo.com', 'Who is paying them for tacos?', 214],
+        ['Spotify', 'open.spotify.com', 'That playlist is definitely about you', 162],
+        ['LinkedIn', 'linkedin.com', 'You forgot it tells them you looked', 97],
+        ['Tinder', 'tinder.com', 'Opened, sighed, closed', 61]
+      ],
+      searches: ['accidentally liked photo from 2019', 'how to unlike so nobody knows', 'what does a thumbs up mean', 'haircut that says I am thriving'],
+      peak: '1:04 AM', peakNote: 'One glass of wine in. Phone in hand. Nobody stopped you.',
+      close: '0.1 sec', closeNote: 'Your thumb was two millimeters from the like button.',
+      persona: 'You’re Completely Over It', personaNote: 'You’ve moved on. You just like to check, daily, that they haven’t.'
+    }
+  };
+
+  const asked = (new URLSearchParams(location.search).get('utm_campaign') || '').trim().toLowerCase();
+  const key = Object.hasOwn(PRESETS, asked) ? asked : 'classic';
+  const data = PRESETS[key];
+
+  for (const el of document.querySelectorAll('[data-f]')) el.textContent = data[el.dataset.f];
+
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text != null) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+
+  data.sites.forEach(([name, address, comment, visits], i) => {
+    const li = make('li'), site = make('div', null, 'site'), count = make('div', visits, 'visits');
+    site.append(make('b', name), make('span', address), make('span', comment));
+    count.append(make('small', 'visits'));
+    li.append(make('span', i + 1, 'rank'), site, count);
+    document.querySelector('.sites').append(li);
+  });
+
+  for (const q of data.searches) {
+    const li = make('li');
+    li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+    li.append(make('span', q));
+    document.querySelector('.searches').append(li);
+  }
+
+  // The same icon returns at the end, and opens its eyes by itself
+  const finale = document.querySelector('.persona');
+  const watcher = badge.cloneNode(true);
+  finale.prepend(watcher);
+
+  // ---------- Send to a friend ----------
+  const share = document.getElementById('share');
+  const linkInput = share.querySelector('.linkbox input');
+  const copy = share.querySelector('.copy');
+  const send = share.querySelector('.send');
+
+  function choose(name) {
+    const url = new URL(location.href);
+    url.hash = '';
+    url.search = new URLSearchParams({ utm_source: 'rewind', utm_medium: 'incognito', utm_campaign: name });
+    linkInput.value = share.querySelector('.try').href = url.href;
+    share.querySelector('.verdict b').textContent = PRESETS[name].persona.replace('You’re ', '');
+    copy.textContent = 'Copy link';
+  }
+
+  for (const [name, preset] of Object.entries(PRESETS)) {
+    const label = make('label'), radio = make('input');
+    Object.assign(radio, { type: 'radio', name: 'preset', value: name, checked: name === key, autocomplete: 'off' });
+    radio.addEventListener('change', () => choose(name));
+    label.append(radio, make('span', preset.label));
+    share.querySelector('.options').append(label);
+  }
+  choose(key);
+
+  linkInput.addEventListener('focus', () => linkInput.select());
+
+  let copyTimer;
+  copy.addEventListener('click', async () => {
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(linkInput.value);
+    } catch {
+      // Older browsers, or pages not served over https
+      linkInput.select();
+      ok = document.execCommand('copy');
+    }
+    copy.textContent = ok ? 'Copied' : 'Copy by hand';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copy.textContent = 'Copy link'; }, 2500);
+  });
+
+  if (navigator.share) {
+    send.hidden = false;
+    send.addEventListener('click', () => {
+      navigator.share({ text: 'Your Incognito Mode Rewind is ready 👀', url: linkInput.value }).catch(() => {});
+    });
+  }
+
+  share.querySelector('.local').hidden =
+    !(location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));
+
+  const show = el => { el.classList.add('seen'); if (el === finale) watcher.classList.add('held'); };
+  const parts = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    }, { threshold: .15 });
+    parts.forEach(el => io.observe(el));
+  } else {
+    parts.forEach(show);
+  }
+</script>
+</body>
+</html>
